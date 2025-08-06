@@ -662,10 +662,10 @@ class DotnetMcpServer:
             port: Port number for http/sse transport
         """
         if transport == "stdio":
-            self.mcp.run()
+            self.mcp.run(transport="stdio")
         elif transport == "http":
-            self.mcp.run_http(host=host, port=port)
+            self.mcp.run(transport="http", host=host, port=port)
         elif transport == "sse":
-            self.mcp.run_sse(host=host, port=port)
+            self.mcp.run(transport="sse", host=host, port=port)
         else:
             raise ValueError(f"Unsupported transport: {transport}") 
